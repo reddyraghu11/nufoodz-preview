@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="nufoodz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NuFoodz — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+// Register Alpine data BEFORE Alpine loads
+document.addEventListener('alpine:init', () => {
+  Alpine.data('app', () => ({
+    activeBrand: 'nufoodz',
+    billing: 'monthly',
+    brands: {
+      nufoodz:   { name:'NuFoodz',   tagline:'Eat Better. Live Better.',        description:'Premium recipes, meal plans, and food delivery — all in one place.', hero:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1400&q=80', categories:['Recipes','Meal Plans','Delivery','Nutrition'] },
+      nuhealthy: { name:'NuHealthy', tagline:'Fuel Your Body Right.',           description:'Science-backed nutrition plans and clean eating recipes.',             hero:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1400&q=80', categories:['Clean Eating','Wellness','Meal Prep','Fitness Food'] },
+      nuketo:    { name:'NuKeto',    tagline:'Low Carb. High Life.',            description:'Expert ketogenic meal plans and keto-friendly recipes.',              hero:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=80', categories:['Keto Recipes','Macro Tracking','Meal Plans','Keto Delivery'] },
+      nuvegan:   { name:'NuVegan',   tagline:'Plant Powered. Planet Friendly.', description:'Delicious vegan recipes and sustainable plant-based meal plans.',      hero:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1400&q=80', categories:['Vegan Recipes','Plant-Based','Eco Meal Plans','Vegan Delivery'] },
+    },
+    plans: [
+      { key:'basic',    name:'Basic',    priceMonthly:9.99,  priceYearly:99.99,  popular:false, features:['Access to 500+ recipes','1 brand access','Basic meal plans','Mobile & web access','Email support'] },
+      { key:'standard', name:'Standard', priceMonthly:19.99, priceYearly:199.99, popular:true,  features:['Access to 2,000+ recipes','2 brand access','Full meal plan library','Delivery scheduling','HD video tutorials','Priority email support','Offline downloads (25)'] },
+      { key:'premium',  name:'Premium',  priceMonthly:29.99, priceYearly:299.99, popular:false, features:['Access to ALL recipes','All 4 brands included','Custom meal plan builder','Priority delivery slots','4K video tutorials','Live cooking classes','Unlimited downloads','24/7 chat support','Family profiles (5)'] },
+    ],
+    continueWatching: [
+      {title:'Mediterranean Pasta',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=70',meta:'25 min · Recipe',progress:62},
+      {title:'Avocado Smoothie',   img:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=70',meta:'8 min · Drink',progress:30},
+      {title:'Teriyaki Salmon',    img:'https://images.unsplash.com/photo-1488900128323-21503983a07e?w=400&q=70',meta:'30 min · Recipe',progress:80},
+      {title:'Quinoa Bowl',        img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=70',meta:'20 min · Bowl',progress:15},
+      {title:'Greek Chicken',      img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=70',meta:'35 min · Recipe',progress:45},
+      {title:'Berry Oats',         img:'https://images.unsplash.com/photo-1563379091339-03246963d21a?w=400&q=70',meta:'10 min · Breakfast',progress:90},
+    ],
+    trending: [
+      {rank:1,title:'Avocado Toast Pro',  img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=70'},
+      {rank:2,title:'Rainbow Grain Bowl', img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=70'},
+      {rank:3,title:'Perfect Steak',      img:'https://images.unsplash.com/photo-1484980859490-0571985e1e69?w=400&q=70'},
+      {rank:4,title:'Mango Salsa Chicken',img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=70'},
+      {rank:5,title:'Herb Roasted Veg',   img:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=70'},
+      {rank:6,title:'Thai Red Curry',     img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=70'},
+      {rank:7,title:'Lemon Garlic Pasta', img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=70'},
+    ],
+    weekDays: [
+      {name:'Mon',breakfast:'Oat Bowl',     lunch:'Grilled Wrap',  dinner:'Salmon Rice',     cal:'1,820'},
+      {name:'Tue',breakfast:'Greek Yoghurt',lunch:'Caesar Salad',  dinner:'Chicken Curry',   cal:'1,750'},
+      {name:'Wed',breakfast:'Avocado Toast',lunch:'Quinoa Bowl',   dinner:'Beef Stir Fry',   cal:'1,900'},
+      {name:'Thu',breakfast:'Berry Smoothie',lunch:'Hummus Wrap',  dinner:'Pasta Primavera', cal:'1,680'},
+      {name:'Fri',breakfast:'Eggs & Greens',lunch:'Tuna Sandwich', dinner:'Grilled Sea Bass', cal:'1,840'},
+      {name:'Sat',breakfast:'Pancakes',     lunch:'Veggie Burger', dinner:'Pizza Night',      cal:'2,100'},
+      {name:'Sun',breakfast:'French Toast', lunch:'Roast Chicken', dinner:'Light Salad',      cal:'1,950'},
+    ],
+    deliveryMeals: [
+      {name:'Lemon Herb Chicken',img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=60'},
+      {name:'Black Bean Tacos',  img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&q=60'},
+      {name:'Teriyaki Salmon',   img:'https://images.unsplash.com/photo-1488900128323-21503983a07e?w=200&q=60'},
+      {name:'Mushroom Risotto',  img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&q=60'},
+      {name:'Greek Chicken Bowl',img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=200&q=60'},
+    ],
+    faqs: [
+      {q:'What is NuFoodz?',                   a:'NuFoodz is a premium food subscription service giving you unlimited access to thousands of professional recipes, curated meal plans, cooking videos, and doorstep food delivery — all in one membership.'},
+      {q:'How much does it cost?',             a:'Plans start at $9.99/month for Basic. Standard is $19.99/month and Premium is $29.99/month. Save 17% by choosing yearly billing.'},
+      {q:'Can I cancel anytime?',              a:'Absolutely. No contracts or commitments. Cancel anytime from your account settings — access continues until the end of your billing period.'},
+      {q:'What are the different brands?',     a:'NuFoodz is our flagship brand. NuHealthy focuses on clean eating. NuKeto specialises in keto meal plans. NuVegan offers plant-based recipes. Your plan tier determines brand access.'},
+      {q:'What payment methods are accepted?', a:'We accept all major credit/debit cards via Stripe, PayPal, Apple Pay, Google Pay, and Samsung Pay.'},
+      {q:'Is there a free trial?',             a:'Yes! New members get a 7-day free trial. No charge until the trial ends — cancel anytime before being billed.'},
+    ],
+    catIcon(cat) {
+      const m={'Recipes':'🍳','Meal Plans':'📅','Delivery':'🚚','Nutrition':'💪','Clean Eating':'🥦','Wellness':'🧘','Meal Prep':'🥡','Fitness Food':'🏋️','Keto Recipes':'🥓','Macro Tracking':'📊','Keto Delivery':'📦','Vegan Recipes':'🥬','Plant-Based':'🌿','Eco Meal Plans':'♻️','Vegan Delivery':'🌱'};
+      return m[cat]||'🍽️';
+    },
+    switchBrand(slug) {
+      this.activeBrand = slug;
+      const primary = {nufoodz:'220 38 38',nuhealthy:'22 163 74',nuketo:'124 58 237',nuvegan:'5 150 105'};
+      const second  = {nufoodz:'239 68 68',nuhealthy:'34 197 94',nuketo:'139 92 246',nuvegan:'16 185 129'};
+      document.documentElement.style.setProperty('--p', primary[slug]);
+      document.documentElement.style.setProperty('--s', second[slug]);
+      document.documentElement.setAttribute('data-brand', slug);
+    },
+    toggleFaq(i) {
+      document.getElementById('faq-'+i).classList.toggle('open');
+    }
+  }));
+});
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  /* ── Brand Variables ── */
+  :root,[data-brand="nufoodz"]{--p:220 38 38;--s:239 68 68;--a:251 191 36;}
+  [data-brand="nuhealthy"]{--p:22 163 74;--s:34 197 94;--a:132 204 22;}
+  [data-brand="nuketo"]{--p:124 58 237;--s:139 92 246;--a:251 191 36;}
+  [data-brand="nuvegan"]{--p:5 150 105;--s:16 185 129;--a:163 230 53;}
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#141414;color:#e5e5e5;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#141414}::-webkit-scrollbar-thumb{background:#444;border-radius:3px}
+
+  .brand-p{color:rgb(var(--p))} .bg-p{background:rgb(var(--p))} .border-p{border-color:rgb(var(--p))}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 28px;border-radius:4px;font-weight:700;font-size:15px;background:rgb(var(--p));color:#fff;border:none;cursor:pointer;transition:filter .2s,transform .2s;text-decoration:none}
+  .btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 28px;border-radius:4px;font-weight:600;font-size:15px;background:rgba(109,109,110,.7);color:#fff;border:none;cursor:pointer;transition:background .2s;text-decoration:none}
+  .btn-secondary:hover{background:rgba(109,109,110,.9)}
+  .btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:8px 20px;border-radius:4px;font-weight:500;font-size:13px;border:1.5px solid rgb(var(--p));color:rgb(var(--p));background:transparent;cursor:pointer;transition:all .2s;text-decoration:none}
+  .btn-outline:hover{background:rgb(var(--p));color:#fff}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:16px 48px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(0,0,0,.9),transparent);transition:background .4s}
+  nav.scrolled{background:#141414;box-shadow:0 2px 20px rgba(0,0,0,.5)}
+  .nav-logo{font-size:24px;font-weight:900;color:rgb(var(--p));text-decoration:none}
+  .brand-pills{display:flex;gap:8px;margin-left:24px}
+  .brand-pill{padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;border:1.5px solid #444;color:#aaa;background:transparent;cursor:pointer;transition:all .2s}
+  .brand-pill:hover{border-color:#888;color:#fff}
+  .brand-pill.active{color:#fff;border-color:rgb(var(--p));background:rgb(var(--p)/.2)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+
+  /* Hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.4)}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(20,20,20,.95) 30%,rgba(20,20,20,.2) 70%,transparent),linear-gradient(to top,#141414 0%,transparent 30%)}
+  .hero-content{position:relative;z-index:10;padding:140px 64px 96px;max-width:680px}
+  .badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgb(var(--p));color:#fff;margin-bottom:16px}
+  h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.1;color:#fff;margin-bottom:16px}
+  .hero p{font-size:17px;color:#ccc;margin-bottom:8px}
+  .hero p.sub{font-size:15px;color:#888;margin-bottom:32px}
+  .email-form{display:flex;gap:12px;max-width:520px;margin-bottom:12px}
+  .email-form input{flex:1;padding:14px 18px;border-radius:4px;background:#333;border:1.5px solid #555;color:#fff;font-size:15px;outline:none;font-family:inherit}
+  .email-form input:focus{border-color:rgb(var(--p));background:#3a3a3a}
+  .email-form input::placeholder{color:#888}
+
+  /* Feature strip */
+  .feature-strip{padding:40px 64px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .feature-card{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:background .2s}
+  .feature-card:hover{background:rgba(255,255,255,.09)}
+  .feature-card .icon{font-size:28px;margin-bottom:10px}
+  .feature-card .label{font-size:13px;font-weight:500;color:#d1d5db}
+
+  /* Section */
+  section.why{padding:80px 64px;border-top:1px solid #222}
+  .feature-row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:96px}
+  .feature-row:last-child{margin-bottom:0}
+  .feature-row.reverse .feature-text{order:2}
+  .feature-row.reverse .feature-img{order:1}
+  .feature-text h2{font-size:2.2rem;font-weight:800;color:#fff;margin-bottom:16px}
+  .feature-text p{color:#9ca3af;font-size:16px;line-height:1.7;margin-bottom:24px}
+  .check-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .check-list li{display:flex;align-items:center;gap:12px;font-size:14px;color:#d1d5db}
+  .check-list .icon{width:20px;height:20px;color:rgb(var(--p));flex-shrink:0}
+  .feature-img img{width:100%;border-radius:16px;aspect-ratio:16/9;object-fit:cover;box-shadow:0 24px 48px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
+
+  /* Plans */
+  section.plans{padding:80px 64px;border-top:1px solid #222;text-align:center}
+  section.plans h2{font-size:2.5rem;font-weight:800;color:#fff;margin-bottom:12px}
+  section.plans .sub{color:#9ca3af;margin-bottom:16px}
+  .billing-toggle{display:inline-flex;background:#1f1f1f;border-radius:999px;padding:4px;margin-bottom:48px;gap:4px}
+  .billing-toggle button{padding:8px 24px;border-radius:999px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;color:#9ca3af;background:transparent}
+  .billing-toggle button.active{background:#fff;color:#111}
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto}
+  .plan-card{background:#1a1a1a;border:2px solid transparent;border-radius:16px;padding:28px;text-align:left;position:relative;transition:transform .3s,box-shadow .3s;cursor:pointer}
+  .plan-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.5)}
+  .plan-card.popular{border-color:rgb(var(--p));transform:scale(1.04)}
+  .plan-card.popular:hover{transform:scale(1.04) translateY(-6px)}
+  .popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:rgb(var(--p));color:#fff;padding:4px 20px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+  .plan-name{font-size:20px;font-weight:700;color:#fff;margin-bottom:16px}
+  .plan-price{font-size:48px;font-weight:900;color:#fff;margin-bottom:4px}
+  .plan-price span{font-size:14px;color:#9ca3af;font-weight:400}
+  .plan-yearly{font-size:12px;color:#6b7280;margin-bottom:20px}
+  .plan-divider{border:none;border-top:1px solid #2a2a2a;margin:20px 0}
+  .plan-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+  .plan-features li{display:flex;align-items:center;gap:10px;font-size:13px;color:#d1d5db}
+  .plan-features .check{width:16px;height:16px;color:rgb(var(--p));flex-shrink:0}
+
+  /* Content rows (Netflix) */
+  section.browse{padding:0 64px 80px}
+  .row-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .row-title a{font-size:12px;font-weight:400;color:rgb(var(--p));text-decoration:none;margin-left:8px}
+  .scroll-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  .scroll-row::-webkit-scrollbar{display:none}
+  .card{position:relative;border-radius:6px;overflow:hidden;flex-shrink:0;width:200px;cursor:pointer;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:scale(1.09) translateY(-4px);z-index:10;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+  .card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,transparent 60%);opacity:0;transition:opacity .25s;display:flex;flex-direction:column;justify-content:flex-end;padding:10px}
+  .card:hover .card-overlay{opacity:1}
+  .card-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#333}
+  .card-bar{height:100%;background:rgb(var(--p))}
+  .card-title{font-size:12px;font-weight:600;color:#fff}
+  .card-meta{font-size:11px;color:#9ca3af;margin-top:2px}
+  .content-row{margin-bottom:40px}
+
+  /* Week plan */
+  .week-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:16px;flex-shrink:0;width:160px;cursor:pointer;transition:background .2s}
+  .week-card:hover{background:#222}
+  .week-day{font-size:11px;font-weight:700;color:rgb(var(--p));text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+  .week-meal{font-size:12px;color:#d1d5db;display:flex;align-items:center;gap:6px;padding:2px 0}
+  .week-cal{font-size:11px;color:#6b7280;margin-top:10px}
+
+  /* FAQ */
+  section.faq{padding:80px 64px;border-top:1px solid #222}
+  section.faq h2{font-size:2.2rem;font-weight:800;color:#fff;text-align:center;margin-bottom:40px}
+  .faq-item{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;color:#fff;font-weight:500;font-size:15px;background:transparent;border:none;cursor:pointer;text-align:left;gap:16px}
+  .faq-q:hover{background:rgba(255,255,255,.03)}
+  .faq-a{padding:0 24px 18px;color:#9ca3af;font-size:14px;line-height:1.7;display:none}
+  .faq-item.open .faq-a{display:block}
+  .faq-icon{flex-shrink:0;transition:transform .2s}
+  .faq-item.open .faq-icon{transform:rotate(45deg)}
+
+  /* CTA */
+  section.cta-band{padding:80px 64px;border-top:1px solid #222;text-align:center}
+  section.cta-band h2{font-size:2.5rem;font-weight:800;color:#fff;margin-bottom:12px}
+  section.cta-band p{color:#9ca3af;margin-bottom:32px;font-size:17px}
+
+  /* Footer */
+  footer{border-top:1px solid #1f1f1f;padding:48px 64px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+  .footer-brand span{font-size:22px;font-weight:900;color:rgb(var(--p))}
+  .footer-brand p{font-size:13px;color:#6b7280;margin-top:10px;max-width:260px;line-height:1.6}
+  .footer-col h4{font-size:13px;font-weight:600;color:#fff;margin-bottom:16px}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:10px}
+  .footer-col ul li a{font-size:13px;color:#6b7280;text-decoration:none;transition:color .2s}
+  .footer-col ul li a:hover{color:#fff}
+  .footer-bottom{margin-top:40px;padding-top:24px;border-top:1px solid #1f1f1f;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#4b5563}
+
+  /* Delivery card */
+  .delivery-card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:24px;margin-bottom:40px}
+  .delivery-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+  .delivery-meals{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .delivery-meal img{width:100%;aspect-ratio:1;border-radius:8px;object-fit:cover}
+  .delivery-meal p{font-size:10px;color:#9ca3af;text-align:center;margin-top:6px}
+
+  /* Payment logos */
+  .pay-strip{text-align:center;margin-top:48px}
+  .pay-strip p{font-size:12px;color:#6b7280;margin-bottom:16px}
+  .pay-logos{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap}
+  .pay-label{font-size:13px;color:#6b7280;display:flex;align-items:center;gap:6px}
+
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .fade-in{animation:fadeIn .5s ease-in-out}
+  .slide-up{animation:slideUp .5s ease-out}
+
+  @media(max-width:900px){
+    .feature-strip{grid-template-columns:repeat(2,1fr)}
+    .plans-grid{grid-template-columns:1fr}
+    .plan-card.popular{transform:none}
+    .feature-row{grid-template-columns:1fr;gap:32px}
+    .hero-content,.section.why,.section.plans,section.plans,section.browse,section.faq,section.cta-band,footer{padding-left:24px;padding-right:24px}
+    footer{grid-template-columns:1fr 1fr}
+    .delivery-meals{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body x-data="app()">
+
+<!-- ── Navbar ── -->
+<nav id="navbar" x-init="window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>60))">
+  <div style="display:flex;align-items:center;gap:8px">
+    <a href="#" class="nav-logo" x-text="brands[activeBrand].name">NuFoodz</a>
+    <div class="brand-pills">
+      <template x-for="[slug,b] in Object.entries(brands)" :key="slug">
+        <button class="brand-pill" :class="activeBrand===slug?'active':''" @click="switchBrand(slug)" x-text="b.name"></button>
+      </template>
+    </div>
+  </div>
+  <div class="nav-right">
+    <a href="#plans" class="btn-outline" style="font-size:13px;padding:7px 18px">View Plans</a>
+    <a href="#" class="btn-primary" style="font-size:13px;padding:9px 22px">Get Started</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-bg" :style="`background-image:url('${brands[activeBrand].hero}')`"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fade-in">
+    <span class="badge">✨ New — 2025 Collection Available</span>
+    <h1 x-text="brands[activeBrand].tagline"></h1>
+    <p x-text="brands[activeBrand].description"></p>
+    <p class="sub">Unlimited recipes, curated meal plans &amp; doorstep delivery. Cancel anytime.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Your email address">
+      <button class="btn-primary">Get Started &rarr;</button>
+    </div>
+    <p style="font-size:12px;color:#555">Ready to subscribe? Enter your email to create an account.</p>
+  </div>
+</section>
+
+<!-- ── Feature strip ── -->
+<section style="padding:40px 64px;position:relative;z-index:10;margin-top:-24px">
+  <div class="feature-strip" style="padding:0">
+    <template x-for="cat in brands[activeBrand].categories" :key="cat">
+      <div class="feature-card">
+        <div class="icon" x-text="catIcon(cat)"></div>
+        <div class="label" x-text="cat"></div>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- ── Why Subscribe ── -->
+<section class="why">
+  <div style="max-width:1100px;margin:0 auto">
+
+    <div class="feature-row">
+      <div class="feature-text slide-up">
+        <h2>Enjoy on any device</h2>
+        <p>Stream recipes and cooking videos on your phone, tablet, or laptop. Your subscription covers all your devices at no extra cost.</p>
+        <ul class="check-list">
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Works on iOS, Android, Web &amp; Smart TV</li>
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Download for offline cooking</li>
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Up to 5 streams on Premium</li>
+        </ul>
+      </div>
+      <div class="feature-img"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=700&q=80" alt="Cooking"></div>
+    </div>
+
+    <div class="feature-row reverse">
+      <div class="feature-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&q=80" alt="Meal Plans"></div>
+      <div class="feature-text">
+        <h2>Personalised meal plans</h2>
+        <p>AI-powered planning tailored to your dietary preferences, allergies, and fitness goals. Fresh plans delivered every week.</p>
+        <ul class="check-list">
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Keto, Vegan, Gluten-Free and more</li>
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Auto-generated shopping lists</li>
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Calorie &amp; macro tracking built-in</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-text">
+        <h2>Fresh delivery, your way</h2>
+        <p>Pre-portioned ingredients or fully prepared meals delivered to your door. Schedule, pause, or cancel anytime.</p>
+        <ul class="check-list">
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Next-day &amp; scheduled delivery</li>
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Eco-friendly recyclable packaging</li>
+          <li><svg class="icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg> Free delivery on Standard &amp; Premium</li>
+        </ul>
+      </div>
+      <div class="feature-img"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=700&q=80" alt="Delivery"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Dashboard preview (Netflix rows) ── -->
+<section class="browse" style="padding-top:64px;border-top:1px solid #222">
+  <div style="margin-bottom:6px;font-size:13px;color:#9ca3af;font-weight:500">✦ Subscriber Dashboard Preview</div>
+  <div class="content-row">
+    <div class="row-title">▶ Continue Watching <a href="#">See all ›</a></div>
+    <div class="scroll-row">
+      <template x-for="item in continueWatching" :key="item.title">
+        <div class="card">
+          <img :src="item.img" :alt="item.title">
+          <div class="card-progress"><div class="card-bar" :style="`width:${item.progress}%`"></div></div>
+          <div class="card-overlay">
+            <div class="card-title" x-text="item.title"></div>
+            <div class="card-meta" x-text="item.meta"></div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+  <div class="content-row">
+    <div class="row-title">🔥 Trending This Week</div>
+    <div class="scroll-row">
+      <template x-for="item in trending" :key="item.title">
+        <div class="card">
+          <img :src="item.img" :alt="item.title">
+          <div class="card-overlay">
+            <div class="card-title" style="color:rgb(var(--p));font-size:10px;font-weight:800;margin-bottom:2px" x-text="'#'+item.rank+' Trending'"></div>
+            <div class="card-title" x-text="item.title"></div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+  <div class="content-row">
+    <div class="row-title">📅 This Week's Meal Plan <a href="#">View full plan ›</a></div>
+    <div class="scroll-row">
+      <template x-for="day in weekDays" :key="day.name">
+        <div class="week-card">
+          <div class="week-day" x-text="day.name"></div>
+          <div class="week-meal">🌅 <span x-text="day.breakfast"></span></div>
+          <div class="week-meal">☀️ <span x-text="day.lunch"></span></div>
+          <div class="week-meal">🌙 <span x-text="day.dinner"></span></div>
+          <div class="week-cal" x-text="day.cal+' cal'"></div>
+        </div>
+      </template>
+    </div>
+  </div>
+  <div class="delivery-card">
+    <div class="delivery-header">
+      <div>
+        <div style="font-size:16px;font-weight:700;color:#fff">🚚 Weekly Meal Box</div>
+        <div style="font-size:14px;color:#9ca3af;margin-top:4px">Arriving <strong style="color:#fff">Thursday, 3 July</strong> between 9am–1pm</div>
+        <div style="font-size:13px;color:#6b7280">5 meals · 2 servings each</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-outline" style="font-size:12px;padding:7px 16px">Track Order</button>
+        <button style="font-size:12px;color:#6b7280;background:none;border:none;cursor:pointer">Skip week</button>
+      </div>
+    </div>
+    <div class="delivery-meals">
+      <template x-for="meal in deliveryMeals" :key="meal.name">
+        <div class="delivery-meal">
+          <img :src="meal.img" :alt="meal.name">
+          <p x-text="meal.name"></p>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ── Plans ── -->
+<section class="plans" id="plans">
+  <h2>Choose the plan that's right for you</h2>
+  <p class="sub">Downgrade, upgrade, or cancel anytime.</p>
+
+  <div class="billing-toggle">
+    <button :class="billing==='monthly'?'active':''" @click="billing='monthly'">Monthly</button>
+    <button :class="billing==='yearly'?'active':''" @click="billing='yearly'">Yearly <span style="color:#22c55e;font-size:11px;margin-left:4px">SAVE 17%</span></button>
+  </div>
+
+  <div class="plans-grid">
+    <template x-for="plan in plans" :key="plan.key">
+      <div class="plan-card" :class="plan.popular?'popular':''">
+        <div class="popular-badge" x-show="plan.popular">⭐ MOST POPULAR</div>
+        <div class="plan-name" x-text="plan.name"></div>
+        <div class="plan-price" x-text="(billing==='monthly'?'$'+plan.priceMonthly.toFixed(2):'$'+(plan.priceYearly/12).toFixed(2))"><span>/month</span></div>
+        <div class="plan-yearly" x-text="billing==='yearly'?'Billed as $'+plan.priceYearly+'/year':'or $'+plan.priceYearly+'/year — save $'+(plan.priceMonthly*12-plan.priceYearly).toFixed(2)"></div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <template x-for="f in plan.features" :key="f">
+            <li>
+              <svg class="check" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+              <span x-text="f"></span>
+            </li>
+          </template>
+        </ul>
+        <button :class="plan.popular?'btn-primary':'btn-outline'" style="width:100%;padding:14px;font-size:15px" x-text="'Get '+plan.name+' Plan'"></button>
+      </div>
+    </template>
+  </div>
+
+  <div class="pay-strip">
+    <p>Secure payment powered by</p>
+    <div class="pay-logos">
+      <span class="pay-label" style="font-size:18px;font-weight:700;color:#6772e5">stripe</span>
+      <span class="pay-label" style="color:#009cde;font-weight:700">PayPal</span>
+      <span class="pay-label">🍎 Apple Pay</span>
+      <span class="pay-label">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Google Pay
+      </span>
+      <span class="pay-label">📱 Samsung Pay</span>
+    </div>
+    <p style="font-size:11px;color:#374151;margin-top:12px">All transactions encrypted with 256-bit SSL.</p>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq">
+  <div style="max-width:720px;margin:0 auto">
+    <h2>Frequently Asked Questions</h2>
+    <template x-for="(faq,i) in faqs" :key="i">
+      <div class="faq-item" :id="'faq-'+i">
+        <button class="faq-q" @click="toggleFaq(i)">
+          <span x-text="faq.q"></span>
+          <svg class="faq-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-a" :id="'faq-a-'+i" x-text="faq.a"></div>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-band">
+  <h2>Ready to eat better?</h2>
+  <p>Join over 50,000 food lovers. 7-day free trial. No credit card required.</p>
+  <div class="email-form" style="max-width:440px;margin:0 auto">
+    <input type="email" placeholder="Your email address">
+    <button class="btn-primary">Start Free Trial</button>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-brand">
+    <span x-text="brands[activeBrand].name">NuFoodz</span>
+    <p x-text="brands[activeBrand].description"></p>
+    <div style="display:flex;gap:12px;margin-top:20px">
+      <a href="#" style="width:34px;height:34px;border-radius:50%;background:#1f1f1f;display:flex;align-items:center;justify-content:center;color:#9ca3af;text-decoration:none;font-size:14px">📸</a>
+      <a href="#" style="width:34px;height:34px;border-radius:50%;background:#1f1f1f;display:flex;align-items:center;justify-content:center;color:#9ca3af;text-decoration:none;font-size:14px">▶</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Explore</h4>
+    <ul>
+      <li><a href="#">Recipes</a></li>
+      <li><a href="#">Meal Plans</a></li>
+      <li><a href="#">Delivery</a></li>
+      <li><a href="#plans">Pricing</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Brands</h4>
+    <ul>
+      <li><a href="#" @click.prevent="switchBrand('nufoodz')">NuFoodz</a></li>
+      <li><a href="#" @click.prevent="switchBrand('nuhealthy')">NuHealthy</a></li>
+      <li><a href="#" @click.prevent="switchBrand('nuketo')">NuKeto</a></li>
+      <li><a href="#" @click.prevent="switchBrand('nuvegan')">NuVegan</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Support</h4>
+    <ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom" style="grid-column:1/-1">
+    <span>© 2025 NuFoodz. All rights reserved.</span>
+    <span>🔒 Secured by Stripe · <a href="#" style="color:#6b7280;text-decoration:none">Privacy</a> · <a href="#" style="color:#6b7280;text-decoration:none">Terms</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
